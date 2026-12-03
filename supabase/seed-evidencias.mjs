@@ -70,7 +70,12 @@ function generarPdf({ nombre, matricula, actividad, horas, fecha, folio }) {
   y = 430
   texto('F1', 12, 80, y, 'Por su participacion en la actividad:')
   centrado('F2', 14, actividad.toUpperCase(), y - 30)
-  centrado('F1', 12, 'con una duracion de ' + horas + ' horas.', y - 56)
+  centrado(
+    'F1',
+    12,
+    horas ? 'con una duracion de ' + horas + ' horas.' : 'Actividad sin horas acreditadas.',
+    y - 56,
+  )
 
   y = 330
   texto('F1', 12, 80, y, 'La cual contribuye a la formacion integral del estudiante y')
@@ -198,7 +203,7 @@ for (const evidencia of evidencias) {
     nombre: datos.nombre,
     matricula: datos.matricula ?? '',
     actividad: evidencia.descripcion,
-    horas: evidencia.horas || 'la',
+    horas: evidencia.horas || 0,
     fecha: evidencia.fecha,
     folio: `SIGA-${randomUUID().slice(0, 8).toUpperCase()}`,
   })
