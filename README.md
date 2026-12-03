@@ -78,9 +78,9 @@ Abre `http://localhost:5173`.
 
 | Rol | Correo | Contraseña |
 | --- | --- | --- |
-| Alumno | `alumno@tecnm.mx` | `demo1234` |
-| Tutor | `tutor@tecnm.mx` | `demo1234` |
-| Coordinador | `coordinador@tecnm.mx` | `demo1234` |
+| Alumno | `alumno@ejemplo.mx` | `demo1234` |
+| Tutor | `tutor@ejemplo.mx` | `demo1234` |
+| Coordinador | `coordinador@ejemplo.mx` | `demo1234` |
 
 El modo demostración incluye 13 usuarios, constancias en distintos estatus, 5 talleres y la configuración de reglas. **Los cambios se conservan solo en memoria**: al recargar la página se restablecen los datos iniciales.
 
@@ -107,6 +107,8 @@ VITE_SUPABASE_ANON_KEY=tu-anon-key
 
 4. Reinicia el servidor de desarrollo. La app detectará la configuración y usará Supabase real.
 
+> **Los archivos `supabase/seed-*` son datos ficticios para un proyecto de ejemplo.** No los ejecutes en el proyecto que usarás para la demostración: `seed-datos-demo.sql` borra las constancias y los talleres existentes antes de insertar los de ejemplo.
+
 ### 4.2 Crear la primera cuenta de coordinador
 
 Las cuentas se crean desde la interfaz, pero la primera debe existir para poder entrar:
@@ -117,7 +119,7 @@ Las cuentas se crean desde la interfaz, pero la primera debe existir para poder 
 ```sql
 update public.profiles
 set rol = 'coordinador', nombre = 'Coordinación Académica'
-where email = 'coordinador@tecnm.mx';
+where email = 'coordinacion@ejemplo.mx';
 ```
 
 3. Inicia sesión en la app y crea al resto de usuarios desde **Usuarios > Nuevo usuario**.
@@ -177,11 +179,11 @@ sistema-gestion/
 │   └── main.tsx              # Providers
 ├── supabase/
 │   ├── schema.sql            # Esquema completo, RLS, Storage y RPC
-│   ├── seed-alumnos.sql      # Cuentas de alumnado para pruebas
+│   ├── seed-alumnos.sql      # Cuentas de ejemplo (datos ficticios)
 │   ├── seed-alumnos.mjs      # Alta automatizada de esas cuentas
 │   ├── seed-datos-demo.sql   # Constancias y talleres de ejemplo
 │   ├── seed-evidencias.mjs   # Evidencias PDF de ejemplo en Storage
-│   ├── credenciales-seed.md  # Cuentas temporales de las pruebas
+│   ├── credenciales-seed.md  # Cuentas de ejemplo y contraseña
 │   └── functions/
 │       └── admin-usuarios/   # Alta de cuentas y contraseñas (service_role)
 ├── .env.example
@@ -222,7 +224,7 @@ Los mapeadores de `src/services/mappers.ts` convierten las filas `snake_case` de
 | `npm run preview` | Sirve el build de producción. |
 | `npm run lint` | Análisis estático con oxlint. |
 | `npm run typecheck` | Verificación de TypeScript. |
-| `npm run seed:alumnos` | Crea las cuentas de alumnado de prueba. |
+| `npm run seed:alumnos` | Crea las cuentas de ejemplo (datos ficticios). |
 | `npm run seed:alumnos:dry` | Muestra lo que haría el alta sin crear cuentas. |
 
 ---

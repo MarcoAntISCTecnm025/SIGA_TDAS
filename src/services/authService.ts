@@ -111,7 +111,7 @@ export async function cerrarSesion(): Promise<void> {
 
 /** Solo para la pantalla de login en modo demostración. */
 export const cuentasDemo = [
-  { email: 'alumno@tecnm.mx', rol: 'Alumno', nombre: 'Marco Antonio Ruiz' },
-  { email: 'tutor@tecnm.mx', rol: 'Tutor', nombre: 'Mtra. Laura Méndez' },
-  { email: 'coordinador@tecnm.mx', rol: 'Coordinador', nombre: 'Ing. Ricardo Soto' },
+  { email: 'alumno@ejemplo.mx', rol: 'Alumno', nombre: 'Bruno Cárdenas' },
+  { email: 'tutor@ejemplo.mx', rol: 'Tutor', nombre: 'Mtra. Laura Méndez' },
+  { email: 'coordinador@ejemplo.mx', rol: 'Coordinador', nombre: 'Ing. Ricardo Soto' },
 ]

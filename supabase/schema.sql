@@ -703,7 +703,7 @@ where not exists (select 1 from public.catalogo_actividades);
 -- 2. Para promover al primer coordinador, crea la cuenta con la Edge Function
 --    y después ejecuta:
 --       update public.profiles set rol = 'coordinador'
---       where email = 'coordinador@tecnm.mx';
+--       where email = 'coordinacion@ejemplo.mx';
 -- 3. Despliega la función de administración de usuarios:
 --       supabase functions deploy admin-usuarios
 -- 4. Mantén el bucket `constancias` como privado. La app genera URLs firmadas

@@ -163,7 +163,7 @@ export function LoginPage() {
                     type="email"
                     autoComplete="email"
                     inputMode="email"
-                    placeholder="nombre@tecnm.mx"
+                    placeholder="nombre@ejemplo.mx"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     className="pl-9"

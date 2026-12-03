@@ -6,7 +6,7 @@
  *   node supabase/seed-evidencias.mjs
  *
  * Requiere VITE_SUPABASE_URL y VITE_SUPABASE_ANON_KEY en .env.local.
- * La contraseña de las cuentas del seed es Siga2026!demo.
+ * La contraseña de las cuentas del seed es Demo2026!siga.
  */
 import { readFileSync } from 'node:fs'
 import { randomUUID } from 'node:crypto'
@@ -23,7 +23,7 @@ const env = Object.fromEntries(
 
 const URL_BASE = env.VITE_SUPABASE_URL
 const KEY = env.VITE_SUPABASE_ANON_KEY
-const PASSWORD = 'Siga2026!demo'
+const PASSWORD = 'Demo2026!siga'
 
 if (!URL_BASE || !KEY) {
   console.error('Faltan VITE_SUPABASE_URL o VITE_SUPABASE_ANON_KEY en .env.local')
@@ -82,7 +82,7 @@ function generarPdf({ nombre, matricula, actividad, horas, fecha, folio }) {
   lineas.push('0.1 0.1 0.1 RG 0.8 w 345 170 m 505 170 l S')
   centrado('F1', 9, 'Coordinacion Academica', 152)
   centrado('F1', 9, 'Extension Cadereyta', 152)
-  texto('F1', 9, 170, 138, 'Christopher Cedillo')
+  texto('F1', 9, 170, 138, 'Elena Robledo Cardenas')
   texto('F1', 9, 425, 138, 'Direccion de la Extension')
 
   texto('F1', 8, 80, 70, 'Folio: ' + folio)
@@ -164,21 +164,21 @@ async function api(sesion, ruta, opciones = {}) {
 // ---------------------------------------------------------------------------
 const evidencias = [
   {
-    email: 'alumno.ii.03.01@tecnm.mx',
+    email: 'alumno.ii.03.01@ejemplo.mx',
     descripcion: 'Taller de Danza Folclórica',
     archivo: 'constancia-taller-danza.pdf',
     horas: 20,
     fecha: '26 de noviembre de 2026',
   },
   {
-    email: 'alumno.ge.03.04@tecnm.mx',
+    email: 'alumno.ge.03.01@ejemplo.mx',
     descripcion: 'Taller de Danza Folclórica',
     archivo: 'constancia-taller-danza.pdf',
     horas: 20,
     fecha: '27 de noviembre de 2026',
   },
   {
-    email: 'alumno.ii.03.03@tecnm.mx',
+    email: 'alumno.ii.03.02@ejemplo.mx',
     descripcion: 'Etapa regional InnovaTecNM',
     archivo: 'constancia-innova-regional.pdf',
     horas: 0,
@@ -186,7 +186,7 @@ const evidencias = [
   },
 ]
 
-const coordinador = await iniciarSesion('christopher.cedillo@tecnm.mx')
+const coordinador = await iniciarSesion('coordinacion@ejemplo.mx')
 
 for (const evidencia of evidencias) {
   const alumno = await iniciarSesion(evidencia.email)
@@ -208,7 +208,7 @@ for (const evidencia of evidencias) {
 
   const actualizadas = await api(
     coordinador,
-    `constancias?alumno_id=eq.${datos.id}&descripcion=eq.${encodeURIComponent(evidencia.descripcion)}&estatus=eq.pendiente`,
+    `constancias?alumno_id=eq.${datos.id}&descripcion=eq.${encodeURIComponent(evidencia.descripcion)}`,
     {
       method: 'PATCH',
       headers: { Prefer: 'return=representation' },

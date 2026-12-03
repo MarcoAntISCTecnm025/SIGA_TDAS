@@ -1,4 +1,7 @@
-# Usuarios iniciales · SIGA
+# Usuarios iniciales — SIGA
+
+> **Datos ficticios.** Los nombres, correos y matrículas de este archivo son
+> inventados y no corresponden a personas reales.
 
 Alta manual en **Authentication → Users → Add user**.
 Marcar **Auto Confirm User** y pegar el JSON en **User Metadata**.
@@ -7,87 +10,94 @@ Contraseña temporal de 8+ caracteres; se cambia después desde la app.
 > La cobertura de un tutor no se almacena en la base. Se aplica al crear cada
 > alumno, asignando `tutor_id` según la tabla del punto 3.
 
-## 1. Coordinador
+> Esta guía es la alternativa manual a `supabase/seed-alumnos.sql`. Si ya
+> ejecutaste la siembra, no hace falta repetir el alta.
+
+## 1. Coordinación
 
 | Nombre | Correo propuesto |
 |---|---|
-| Christopher Cedillo | christopher.cedillo@tecnm.mx |
+| Elena Robledo Cárdenas | `coordinacion@ejemplo.mx` |
 
 ```json
-{"nombre":"Christopher Cedillo","rol":"coordinador"}
+{"nombre":"Elena Robledo Cárdenas","rol":"coordinador"}
 ```
 
-## 2. Tutores
+## 2. Tutorías
 
 | Nombre | Correo propuesto | Cobertura |
 |---|---|---|
-| Cynthia Edith López | cynthia.lopez@tecnm.mx | Industrial · semestres 1, 3 y 5 |
-| Andrea Gonzales | andrea.gonzales@tecnm.mx | Industrial · semestres 7 y 9 |
-| Juan Antonio Camacho | juan.camacho@tecnm.mx | Gestión Empresarial · semestres 1, 3, 5, 7 y 9 |
-| Sayra de Santiago | sayra.santiago@tecnm.mx | Sistemas Computacionales · semestres 1, 3, 5, 7 y 9 |
+| Mauricio Escalante Vidal | `tutor.industrial@ejemplo.mx` | Industrial · semestres 1 y 3 |
+| Silvia Ocampo Regalado | `tutor.gestion@ejemplo.mx` | Gestión Empresarial · semestres 1 y 3 |
 
 ```json
-{"nombre":"Cynthia Edith López","rol":"tutor"}
+{"nombre":"Mauricio Escalante Vidal","rol":"tutor"}
 ```
 
 ```json
-{"nombre":"Andrea Gonzales","rol":"tutor"}
+{"nombre":"Silvia Ocampo Regalado","rol":"tutor"}
 ```
 
-```json
-{"nombre":"Juan Antonio Camacho","rol":"tutor"}
-```
-
-```json
-{"nombre":"Sayra de Santiago","rol":"tutor"}
-```
-
-Los correos son una propuesta de convención; se ajustan al institucional real.
+Los correos son una convención de ejemplo; se ajustan al institucional real.
 Deben ser únicos. El campo `telefono` es opcional.
 
 ## 3. Asignación de tutor por alumno
 
 | Carrera | Semestre | Tutor |
 |---|---|---|
-| Ingeniería Industrial | 1, 3, 5 | Cynthia Edith López |
-| Ingeniería Industrial | 7, 9 | Andrea Gonzales |
-| Gestión Empresarial | 1, 3, 5, 7, 9 | Juan Antonio Camacho |
-| Ingeniería en Sistemas Computacionales | 1, 3, 5, 7, 9 | Sayra de Santiago |
+| Industrial | 1 y 3 | Mauricio Escalante Vidal |
+| Gestión Empresarial | 1 y 3 | Silvia Ocampo Regalado |
 
 ## 4. Alumnos
 
 Plantilla (sustituir los cuatro valores):
 
 ```json
-{"nombre":"Nombre del alumno","rol":"alumno","matricula":"22151234",
- "carrera":"Ingeniería Industrial","semestre":"3",
+{"nombre":"Nombre del alumno","rol":"alumno","matricula":"22150301",
+ "carrera":"Industrial","semestre":"3",
  "tutor_id":"<uuid-del-tutor>"}
 ```
 
-Ejemplos por carrera:
+Alumnos de ejemplo:
 
 ```json
-{"nombre":"Alumno de Industrial 3","rol":"alumno","matricula":"22151001",
- "carrera":"Ingeniería Industrial","semestre":"3",
- "tutor_id":"<uuid-cynthia>"}
+{"nombre":"Dafne Quintero Salas","rol":"alumno","matricula":"22110101",
+ "carrera":"Industrial","semestre":"1","tutor_id":"<uuid-mauricio>"}
 ```
 
 ```json
-{"nombre":"Alumno de Industrial 7","rol":"alumno","matricula":"22151002",
- "carrera":"Ingeniería Industrial","semestre":"7",
- "tutor_id":"<uuid-andrea>"}
+{"nombre":"Iker Bermúdez Paz","rol":"alumno","matricula":"22110102",
+ "carrera":"Industrial","semestre":"1","tutor_id":"<uuid-mauricio>"}
 ```
 
 ```json
-{"nombre":"Alumno de Gestión 5","rol":"alumno","matricula":"22151003",
- "carrera":"Gestión Empresarial","semestre":"5",
- "tutor_id":"<uuid-juan>"}
+{"nombre":"Renata Escamilla Duarte","rol":"alumno","matricula":"22110301",
+ "carrera":"Industrial","semestre":"3","tutor_id":"<uuid-mauricio>"}
 ```
 
 ```json
-{"nombre":"Alumno de Sistemas 5","rol":"alumno","matricula":"22151004",
- "carrera":"Ingeniería en Sistemas Computacionales","semestre":"5",
- "tutor_id":"<uuid-sayra>"}
+{"nombre":"Ángel Bustamante Rivas","rol":"alumno","matricula":"22110302",
+ "carrera":"Industrial","semestre":"3","tutor_id":"<uuid-mauricio>"}
+```
+
+```json
+{"nombre":"Camila Nájera Solano","rol":"alumno","matricula":"22120101",
+ "carrera":"Gestión Empresarial","semestre":"1","tutor_id":"<uuid-silvia>"}
+```
+
+```json
+{"nombre":"Mateo Lozano Cepeda","rol":"alumno","matricula":"22120102",
+ "carrera":"Gestión Empresarial","semestre":"1","tutor_id":"<uuid-silvia>"}
+```
+
+```json
+{"nombre":"Valeria Arriaga Montiel","rol":"alumno","matricula":"22120301",
+ "carrera":"Gestión Empresarial","semestre":"3","tutor_id":"<uuid-silvia>"}
+```
+
+```json
+{"nombre":"Emilio Pacheco Ferrer","rol":"alumno","matricula":"22120302",
+ "carrera":"Gestión Empresarial","semestre":"3","tutor_id":"<uuid-silvia>"}
 ```
 
 Usar exactamente esos nombres de carrera: los filtros de la app comparan la cadena.

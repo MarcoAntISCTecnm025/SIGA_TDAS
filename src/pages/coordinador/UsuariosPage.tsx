@@ -644,7 +644,7 @@ function UsuarioFormModal({
               type="email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              placeholder="nombre@tecnm.mx"
+              placeholder="nombre@ejemplo.mx"
               disabled={guardando || Boolean(usuario)}
             />
           </Field>

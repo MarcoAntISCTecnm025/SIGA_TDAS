@@ -18,7 +18,7 @@ export const usuariosDemo: Usuario[] = [
   {
     id: 'u-coord-1',
     nombre: 'Ing. Ricardo Soto Delgado',
-    email: 'coordinador@tecnm.mx',
+    email: 'coordinador@ejemplo.mx',
     rol: 'coordinador',
     telefono: '441 123 4567',
     activo: true,
@@ -28,7 +28,7 @@ export const usuariosDemo: Usuario[] = [
   {
     id: 'u-tutor-1',
     nombre: 'Mtra. Laura Méndez Ríos',
-    email: 'tutor@tecnm.mx',
+    email: 'tutor@ejemplo.mx',
     rol: 'tutor',
     carrera: 'Sistemas Computacionales',
     telefono: '441 234 5678',
@@ -39,7 +39,7 @@ export const usuariosDemo: Usuario[] = [
   {
     id: 'u-tutor-2',
     nombre: 'Lic. Jorge Salinas Peña',
-    email: 'jorge.salinas@tecnm.mx',
+    email: 'jorge.salinas@ejemplo.mx',
     rol: 'tutor',
     carrera: 'Gestión Empresarial',
     telefono: '441 345 6789',
@@ -49,8 +49,8 @@ export const usuariosDemo: Usuario[] = [
   },
   {
     id: 'u-alumno-1',
-    nombre: 'Marco Antonio Ruiz Hernández',
-    email: 'alumno@tecnm.mx',
+    nombre: 'Bruno Cárdenas Pineda',
+    email: 'alumno@ejemplo.mx',
     rol: 'alumno',
     matricula: '21300045',
     carrera: 'Sistemas Computacionales',
@@ -64,7 +64,7 @@ export const usuariosDemo: Usuario[] = [
   {
     id: 'u-alumno-2',
     nombre: 'Ana Sofía Trejo Márquez',
-    email: 'ana.trejo@tecnm.mx',
+    email: 'ana.trejo@ejemplo.mx',
     rol: 'alumno',
     matricula: '20300112',
     carrera: 'Sistemas Computacionales',
@@ -77,7 +77,7 @@ export const usuariosDemo: Usuario[] = [
   {
     id: 'u-alumno-3',
     nombre: 'Luis Fernando Ortega Cruz',
-    email: 'luis.ortega@tecnm.mx',
+    email: 'luis.ortega@ejemplo.mx',
     rol: 'alumno',
     matricula: '22300078',
     carrera: 'Sistemas Computacionales',
@@ -90,7 +90,7 @@ export const usuariosDemo: Usuario[] = [
   {
     id: 'u-alumno-4',
     nombre: 'Valeria Jiménez Rangel',
-    email: 'valeria.jimenez@tecnm.mx',
+    email: 'valeria.jimenez@ejemplo.mx',
     rol: 'alumno',
     matricula: '21300052',
     carrera: 'Gestión Empresarial',
@@ -103,7 +103,7 @@ export const usuariosDemo: Usuario[] = [
   {
     id: 'u-alumno-5',
     nombre: 'Diego Armando Pérez Luna',
-    email: 'diego.perez@tecnm.mx',
+    email: 'diego.perez@ejemplo.mx',
     rol: 'alumno',
     matricula: '20300091',
     carrera: 'Industrial',
@@ -116,7 +116,7 @@ export const usuariosDemo: Usuario[] = [
   {
     id: 'u-alumno-6',
     nombre: 'María Fernanda Ávila Soto',
-    email: 'maria.avila@tecnm.mx',
+    email: 'maria.avila@ejemplo.mx',
     rol: 'alumno',
     matricula: '22300033',
     carrera: 'Gestión Empresarial',
@@ -129,7 +129,7 @@ export const usuariosDemo: Usuario[] = [
   {
     id: 'u-alumno-7',
     nombre: 'Jorge Emiliano Castro Nava',
-    email: 'jorge.castro@tecnm.mx',
+    email: 'jorge.castro@ejemplo.mx',
     rol: 'alumno',
     matricula: '21300067',
     carrera: 'Industrial',
@@ -142,7 +142,7 @@ export const usuariosDemo: Usuario[] = [
   {
     id: 'u-alumno-8',
     nombre: 'Paulina Reyes Domínguez',
-    email: 'paulina.reyes@tecnm.mx',
+    email: 'paulina.reyes@ejemplo.mx',
     rol: 'alumno',
     matricula: '20300105',
     carrera: 'Sistemas Computacionales',
@@ -155,7 +155,7 @@ export const usuariosDemo: Usuario[] = [
   {
     id: 'u-alumno-9',
     nombre: 'Ricardo Andrés Flores Maya',
-    email: 'ricardo.flores@tecnm.mx',
+    email: 'ricardo.flores@ejemplo.mx',
     rol: 'alumno',
     matricula: '22300019',
     carrera: 'Industrial',
@@ -168,7 +168,7 @@ export const usuariosDemo: Usuario[] = [
   {
     id: 'u-alumno-10',
     nombre: 'Ximena Guadalupe Torres Vidal',
-    email: 'ximena.torres@tecnm.mx',
+    email: 'ximena.torres@ejemplo.mx',
     rol: 'alumno',
     matricula: '21300088',
     carrera: 'Gestión Empresarial',
